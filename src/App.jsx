@@ -1,6 +1,6 @@
 import React, { useState, useCallback } from 'react'
 import { IonApp, IonRouterOutlet, IonTabs, IonTabBar, IonTabButton, IonIcon, IonLabel } from '@ionic/react'
-import { IonReactRouter } from '@ionic/react-router'
+import { IonReactHashRouter } from '@ionic/react-router'
 import { Route, Redirect } from 'react-router'
 import { qrCode, sparkles, bookmark, statsChart, scan, settingsOutline } from 'ionicons/icons'
 
@@ -22,7 +22,7 @@ export default function App() {
     <IonApp>
       {showSplash && <SplashScreen onDone={handleSplashDone} />}
       <FloatingParticles />
-      <IonReactRouter>
+      <IonReactHashRouter>
         <IonTabs>
           <IonRouterOutlet>
             <Route exact path="/generate" component={GeneratePage} />
@@ -62,7 +62,7 @@ export default function App() {
             </IonTabButton>
           </IonTabBar>
         </IonTabs>
-      </IonReactRouter>
+      </IonReactHashRouter>
     </IonApp>
   )
 }
